@@ -6,9 +6,9 @@ export const runtime = "nodejs";
 // A single aggregate, without storing browser identifiers or request details.
 function total(increment: boolean) {
   // Vercel functions have a read-only, short-lived filesystem, so a local
-  // SQLite file cannot keep a durable count. The footer hides the counter when
-  // this endpoint is unavailable instead of showing an invented number.
-  if (process.env.VERCEL) return new Response(null, { status: 503 });
+  // SQLite file cannot keep a durable count. Return no content and let the
+  // footer hide the counter instead of showing an invented number.
+  if (process.env.VERCEL) return new Response(null, { status: 204 });
   let db: DatabaseSync | undefined;
   try {
     const dir =

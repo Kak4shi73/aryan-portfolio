@@ -31,7 +31,7 @@ async function count(): Promise<Visit> {
     headers: { "x-portfolio": "visit" },
     cache: "no-store",
   });
-  if (!res.ok) throw Error("Counter unavailable");
+  if (!res.ok || res.status === 204) throw Error("Counter unavailable");
   if (first)
     try {
       localStorage.setItem(key, "1");

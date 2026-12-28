@@ -26,7 +26,7 @@ npm run build
 
 During local development, the footer counter is stored in a local SQLite file under `.portfolio/`.
 
-Vercel functions have a read-only, short-lived filesystem, so `/api/visitors` returns `503` there and the footer hides the counter instead of showing an invented number. A persistent counter needs an external store, such as Vercel KV/Redis or a small Postgres table, and is not configured in this repository.
+Vercel functions have a read-only, short-lived filesystem, so `/api/visitors` returns `204` (no count) there and the footer hides the counter instead of showing an invented number. A persistent counter needs an external store, such as Vercel KV/Redis or a small Postgres table, and is not configured in this repository.
 
 ## Deployment
 
