@@ -1,0 +1,81 @@
+details {
+  margin-top: clamp(8px, 1.6svh, 14px);
+}
+/* A quiet capsule: a tint on the pane, not a second sheet of glass. */
+summary {
+  cursor: pointer;
+  width: fit-content;
+  min-height: 40px;
+  margin-inline: auto;
+  padding: 0 16px;
+  border-radius: 40px;
+  background: #12182110;
+  font-size: 15px;
+  letter-spacing: -0.018em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 570;
+  transition:
+    scale 160ms var(--press),
+    background-color 160ms ease-out;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+/* Drawn, not typed, so that it turns around its exact middle. */
+.plus {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  color: var(--accent);
+  transition:
+    rotate 0.5s var(--settle),
+    scale 0.32s var(--settle);
+}
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  background: currentColor;
+  forced-color-adjust: none;
+}
+.plus::after {
+  rotate: 90deg;
+}
+/* Without JavaScript there is no data-state and [open] is the answer. */
+details[data-state="open"] .plus,
+details[open]:not([data-state]) .plus {
+  rotate: 45deg;
+}
+.fold p {
+  padding: 10px 0 8px;
+}
+summary:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 2px;
+  background: #ffffffd9;
+}
+summary:active {
+  background: #12182126;
+}
+@media (prefers-reduced-motion: no-preference) {
+  summary:active {
+    scale: 0.96;
+    transition-duration: 100ms;
+  }
+  summary:focus-visible .plus {
+    scale: 1.25;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  summary:hover {
+    background: #1218211c;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  summary:hover .plus {
+    scale: 1.25;
+  }
+}

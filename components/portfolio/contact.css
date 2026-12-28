@@ -1,0 +1,196 @@
+#contact {
+  scroll-margin-top: 10svh;
+}
+.farewell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 18px;
+}
+.portfolio .farewell h2 {
+  font-size: clamp(52px, 7vw, 84px);
+  font-weight: 520;
+  letter-spacing: -0.075em;
+  line-height: 1.15;
+  font-variation-settings: "opsz" 76;
+}
+.farewell h2 i {
+  font-weight: 480;
+  letter-spacing: -0.054em;
+  margin-left: 0.085em;
+}
+.farewell h2 span {
+  color: var(--accent);
+  margin-left: 0.015em;
+}
+.contacts {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 0 -11px;
+}
+.portfolio .contacts a,
+.portfolio .back {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  position: relative;
+  border-radius: 50%;
+  transition:
+    color 0.18s,
+    background-color 0.2s,
+    scale 0.15s var(--press);
+}
+.contacts svg {
+  fill: currentColor;
+  width: 26px;
+  transition: transform 0.35s var(--settle);
+}
+.contacts a:last-child svg {
+  width: 23px;
+}
+.signed {
+  width: clamp(154px, 24vw, 229px);
+  overflow: visible;
+  transform: rotate(-5deg);
+  margin-right: 1%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  footer .signed.signature[data-ink] .ink:nth-of-type(1) {
+    animation-duration: 0.44s;
+  }
+  footer .signed.signature[data-ink] .ink:nth-of-type(3) {
+    animation-duration: 0.91s;
+    animation-delay: 0.62s;
+    animation-timing-function: linear;
+  }
+  footer .signed.signature[data-ink] .flourish {
+    animation-delay: 1.52s;
+    animation-duration: 0.42s;
+  }
+  footer .signed.signature[data-ink] .dot {
+    animation-delay: 1.78s;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .portfolio .contacts a:hover,
+  .portfolio .back:hover {
+    background: #f0f5fa;
+    color: var(--ink);
+  }
+  .contacts a:hover svg {
+    transform: translateY(-3px) rotate(-6deg);
+  }
+  .portfolio .back:hover svg {
+    transform: translateY(-3px);
+  }
+}
+.portfolio .contacts a:active,
+.portfolio .back:active {
+  scale: 0.92;
+}
+.footer-meta {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 21px;
+  gap: 16px;
+}
+.footer-meta > span {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  line-height: 1.3;
+}
+.footer-meta strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.footer-meta .micro {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.footer-meta .visits {
+  justify-self: end;
+  text-align: right;
+  grid-column: 3;
+}
+.footer-meta svg {
+  width: 34px;
+  flex: none;
+}
+.portfolio .back {
+  border: 1px solid var(--line);
+  width: 42px;
+  height: 42px;
+}
+.back svg {
+  width: 18px;
+  transition: transform 0.3s var(--settle);
+}
+@media (max-width: 600px) {
+  .farewell {
+    margin-bottom: 7px;
+  }
+  .portfolio .farewell h2 {
+    font-size: clamp(36px, 9.7vw, 54px);
+  }
+  .signed {
+    width: 34%;
+  }
+  .contacts {
+    gap: 1px;
+    margin: 6px 0 0 -9px;
+  }
+  .portfolio .contacts a {
+    width: 44px;
+    height: 44px;
+  }
+  .contacts svg {
+    width: 23px;
+  }
+  .contacts a:last-child svg {
+    width: 20px;
+  }
+  .footer-meta {
+    margin-top: 16px;
+    gap: 6px;
+  }
+  .footer-meta strong {
+    font-size: 14px;
+  }
+  .footer-meta .micro {
+    font-size: 10.5px;
+    letter-spacing: -0.03em;
+  }
+  .footer-meta > span {
+    gap: 6px;
+  }
+  .footer-meta > span svg {
+    width: 25px;
+  }
+}
+@media (max-width: 355px) {
+  .footer-meta > span svg {
+    width: 21px;
+  }
+  .footer-meta {
+    gap: 2px;
+  }
+  .footer-meta > span {
+    gap: 4px;
+  }
+}
+/* The window that opens on scroll is whole for the keyboard and on paper. */
+.lake:has(:focus-visible) .dusk {
+  clip-path: none !important;
+}
+@media print {
+  .lake .dusk {
+    clip-path: none !important;
+  }
+}

@@ -1,0 +1,72 @@
+#work,
+#stack {
+  scroll-margin-top: 24px;
+}
+.portfolio .project {
+  display: inline-flex;
+  vertical-align: top;
+  gap: 14px;
+  margin-block: 16px 10px;
+  max-width: 100%;
+}
+.project strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.22em;
+  letter-spacing: -0.04em;
+  font-weight: 640;
+  line-height: 1.35;
+}
+.project small {
+  margin-top: 2px;
+}
+.project-cta {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+  color: #28563e;
+  font-size: 0.8em;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.project .arrow {
+  width: 0.67em;
+  height: 0.67em;
+}
+.product-mark {
+  flex: none;
+  width: 48px;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .product-mark,
+  .product-mark path {
+    transition: transform 0.38s var(--settle);
+  }
+  .project:active .product-mark {
+    transform: scale(0.94);
+    transition-duration: 0.1s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .project:hover .product-mark {
+      transform: translateY(-2px) rotate(-5deg);
+    }
+    .project:hover g path:first-child {
+      transform: translateY(2px);
+    }
+    .project:hover g path:last-child {
+      transform: translateY(-2px);
+    }
+  }
+}
+@media (max-width: 600px) {
+  .portfolio .project {
+    gap: 12px;
+    margin: 12px 0 6px;
+  }
+  .product-mark {
+    width: 40px;
+  }
+}

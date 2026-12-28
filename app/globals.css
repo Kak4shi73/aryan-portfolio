@@ -1,0 +1,206 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #121821;
+  --accent: #fa502a;
+  /* Shared with lib/motion.ts */
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --press: cubic-bezier(0.23, 1, 0.32, 1);
+  /* The two halves of a hop: exactly power1.out and power1.in */
+  --rise: cubic-bezier(0.3333, 0.6667, 0.6667, 1);
+  --fall: cubic-bezier(0.3333, 0, 0.6667, 0.3333);
+}
+body {
+  margin: 0;
+  background: white;
+  color: var(--ink);
+  font-family: var(--text), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* The hero is a wide window; everything under it keeps to one column. */
+main {
+  padding-top: 12px;
+}
+main > .portfolio {
+  width: min(820px, 100% - 64px);
+  margin-inline: auto;
+  padding-bottom: 80px;
+}
+/* Close enough under the window for the first heading to invite a scroll. */
+main > .portfolio > :first-child {
+  margin-top: clamp(48px, 4.6vw, 64px);
+}
+h1,
+p {
+  margin: 0;
+}
+/* Size and placing are the hero's own: components/hero/hero.css. */
+h1 {
+  width: fit-content;
+  position: relative;
+  font-family: var(--display), serif;
+  font-weight: 590;
+}
+.flash {
+  position: absolute;
+  top: 0.08em;
+  left: calc(100% + 0.035em);
+  width: 0.34em;
+  color: var(--accent);
+  overflow: visible;
+}
+em {
+  font:
+    italic 460 1.08em/1.1 var(--display),
+    serif;
+  font-variation-settings:
+    "opsz" 44,
+    "SOFT" 45,
+    "WONK" 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+button,
+a {
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid #3665b8;
+  outline-offset: 4px;
+}
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (max-width: 600px) {
+  main {
+    padding-top: 8px;
+  }
+  main > .portfolio {
+    width: calc(100% - 40px);
+  }
+}
+/* One gesture: the name rises while the pen signs, the marks strike as the name
+   comes to rest, and the orange dot lands last, at about 1.1s. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .intro h1 {
+    --from: 0.13em;
+    animation: arrive 0.85s var(--settle) backwards;
+  }
+  .intro p {
+    --from: 16px;
+    animation: arrive 0.8s 0.08s var(--settle) backwards;
+  }
+  .flash path {
+    stroke-dasharray: 1.02 2;
+    animation: draw 0.3s 0.4s var(--press) backwards;
+  }
+  .flash path:nth-child(2) {
+    animation-delay: 0.45s;
+  }
+  .flash path:nth-child(3) {
+    animation-delay: 0.51s;
+  }
+  :is(.logo .signature, .signature[data-ink]) .ink {
+    stroke-dasharray: 1.02 2;
+    animation: draw 0.42s 0.06s cubic-bezier(0.45, 0.05, 0.35, 1) backwards;
+  }
+  :is(.logo .signature, .signature[data-ink]) .ink:nth-of-type(2) {
+    animation-duration: 0.2s;
+    animation-delay: 0.45s;
+  }
+  :is(.logo .signature, .signature[data-ink]) .ink:nth-of-type(3) {
+    animation-duration: 0.2s;
+    animation-delay: 0.62s;
+  }
+  :is(.logo .signature, .signature[data-ink]) .dot {
+    animation:
+      toss 0.34s 0.76s linear backwards,
+      hop 0.34s 0.76s backwards;
+  }
+  .signature[data-ink="wait"] :is(.ink, .dot) {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .flash path {
+    transition: translate 0.5s var(--settle);
+  }
+  .flash path:nth-child(2) {
+    transition-delay: 0.035s;
+  }
+  .flash path:nth-child(3) {
+    transition-delay: 0.07s;
+  }
+  h1:hover .flash path:nth-child(1) {
+    translate: 1.6px -6px;
+  }
+  h1:hover .flash path:nth-child(2) {
+    translate: 5.4px -5px;
+  }
+  h1:hover .flash path:nth-child(3) {
+    translate: 6.4px -1.4px;
+  }
+}
+/* The name is the largest paint, so it is never fully transparent. */
+@keyframes arrive {
+  from {
+    opacity: 0.3;
+    transform: translateY(var(--from));
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1.06;
+  }
+}
+@keyframes toss {
+  from {
+    opacity: 0;
+    transform: translate(-7px, 2px);
+  }
+  12% {
+    opacity: 1;
+  }
+}
+@keyframes hop {
+  from {
+    translate: 0 0;
+    animation-timing-function: var(--rise);
+  }
+  50% {
+    translate: 0 var(--hop, -13px);
+    animation-timing-function: var(--fall);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}

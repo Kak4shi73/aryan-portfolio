@@ -1,0 +1,45 @@
+/* The svg is the window: whatever leaves its box is cut off. */
+.arrow {
+  width: 0.78em;
+  height: 0.78em;
+  flex: none;
+  overflow: hidden;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  --x: 16px;
+  --y: 16px;
+}
+.arrow.up {
+  --x: 0px;
+}
+.arrow path {
+  transition: transform 0.42s var(--settle);
+}
+.arrow path + path {
+  stroke: var(--accent);
+  transform: translate(calc(-1 * var(--x)), var(--y));
+}
+.arrow path:first-child {
+  transition-delay: 0.04s;
+}
+a:focus-visible .arrow path:first-child {
+  transform: translate(var(--x), calc(-1 * var(--y)));
+  transition-delay: 0s;
+}
+a:focus-visible .arrow path + path {
+  transform: none;
+  transition-delay: 0.07s;
+}
+@media (hover: hover) and (pointer: fine) {
+  a:hover > .arrow path:first-child {
+    transform: translate(var(--x), calc(-1 * var(--y)));
+    transition-delay: 0s;
+  }
+  a:hover > .arrow path + path {
+    transform: none;
+    transition-delay: 0.07s;
+  }
+}

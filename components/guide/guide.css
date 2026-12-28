@@ -1,0 +1,320 @@
+/* Neel and his cloud. The layer has no height of its own and is as wide as the
+   page: he can walk in from either side without making the page any wider. */
+.neel {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+  pointer-events: none;
+  color: var(--ink);
+}
+.neel canvas,
+.neel-body,
+.neel-cloud {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.neel canvas {
+  transform-origin: 0 0;
+  will-change: transform;
+  transition: opacity 0.18s ease-out;
+}
+.neel[data-out] canvas {
+  opacity: 0;
+}
+/* 100 high and scaled to him, with its foot at his feet. */
+.neel-body {
+  width: 34px;
+  height: 96px;
+  margin: -96px 0 0 -17px;
+  transform-origin: 17px 96px;
+  pointer-events: auto;
+}
+.neel[data-out] .neel-body,
+.neel-body[data-through],
+.neel:is([data-mode="walking"], [data-mode="asking"], [data-mode="unsure"])
+  .neel-body {
+  pointer-events: none;
+}
+
+/* The cloud. It grows out from his head and goes back a little faster. */
+.neel-cloud {
+  width: max-content;
+  translate: var(--ride, none);
+}
+.neel-puff {
+  position: relative;
+  transform-origin: var(--from-x) var(--from-y);
+  animation: neel-puff 0.34s var(--settle) backwards;
+}
+.neel-cloud:not([data-open]) .neel-puff {
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.13s ease-out,
+    transform 0.13s ease-out;
+}
+@keyframes neel-puff {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+.neel-puff svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.neel-puff > svg {
+  stroke: #123561;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 10px 14px #0b1d3a2e);
+}
+.neel-puff .shade {
+  fill: #cfe2fb;
+}
+/* Lit from above, in two flat tones, like the clouds in the first screen. */
+.neel-puff .lit {
+  fill: white;
+  stroke: none;
+  transform: translate(2px, 1.5px) scale(0.985, 0.94);
+}
+.neel-puff ellipse {
+  fill: white;
+}
+.neel-said {
+  position: relative;
+  padding: 17px 23px 19px;
+  font-size: 16px;
+  line-height: 1.42;
+  letter-spacing: -0.018em;
+  font-weight: 480;
+}
+.neel p {
+  margin: 0;
+}
+.neel-said p {
+  text-wrap: balance;
+}
+/* Every word is there from the start, so the cloud never changes its size. */
+.neel p span {
+  color: #69778c;
+  transition: color 0.16s ease-out;
+}
+.neel p span[data-lit] {
+  color: var(--ink);
+}
+.neel p span[data-now] {
+  color: #cf3d1a;
+}
+
+.neel-answers {
+  display: flex;
+  gap: 7px;
+  margin-top: 11px;
+}
+.neel button {
+  touch-action: manipulation;
+}
+.neel-answers button {
+  min-width: 66px;
+  height: 36px;
+  padding: 0 17px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  pointer-events: auto;
+  box-shadow: inset 0 0 0 1.5px #1235612e;
+  transition:
+    background 0.18s,
+    scale 0.16s var(--press);
+}
+.neel-answers button:first-child {
+  background: var(--ink);
+  color: white;
+  box-shadow: none;
+}
+.neel-answers button:active,
+.neel-controls button:active,
+.neel-back:active {
+  scale: 0.95;
+}
+
+/* Mute, skip and hide: small, in the corner, always there. */
+.neel-dock {
+  position: fixed;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+}
+.neel-controls,
+.neel-back {
+  pointer-events: auto;
+  background: #fffffff0;
+  box-shadow:
+    0 0 0 1px #12182114,
+    0 6px 16px -8px #0b1d3a4d;
+}
+.neel-controls {
+  display: flex;
+  padding: 3px;
+  border-radius: 22px;
+}
+.neel-controls button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #48566a;
+  transition:
+    color 0.18s,
+    background 0.18s,
+    scale 0.16s var(--press);
+}
+.neel-controls button[aria-disabled="true"] {
+  color: #a9b3c1;
+  cursor: default;
+}
+.neel-controls svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.neel-back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: scale 0.16s var(--press);
+}
+.neel-back svg {
+  width: 28px;
+}
+.neel-back .hair {
+  fill: #1b2230;
+}
+.neel-back .face {
+  fill: #e8b48f;
+}
+.neel-back .scarf {
+  fill: var(--accent);
+}
+.neel :is(.neel-dock, .neel-answers) button:focus-visible {
+  outline: 2px solid #3665b8;
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .neel-answers button:hover {
+    background: #e6f0fd;
+  }
+  .neel-answers button:first-child:hover {
+    background: #2e405b;
+  }
+  .neel-controls button:not([aria-disabled="true"]):hover {
+    background: #e9f1fc;
+    color: var(--ink);
+  }
+}
+
+/* On a phone the words and the controls share one bar. */
+@media (max-width: 600px) {
+  .neel-dock {
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .neel-dock[data-open] {
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 5px 7px 15px;
+    border-radius: 22px;
+    pointer-events: auto;
+    background: white;
+    box-shadow:
+      0 0 0 1.5px #123561,
+      0 10px 22px -10px #0b1d3a66;
+    animation: neel-bar 0.26s var(--settle) backwards;
+  }
+  .neel-dock[data-high] {
+    top: 10px;
+    bottom: auto;
+  }
+  .neel-dock[data-open] .neel-controls {
+    flex: none;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .neel-dock[data-open] .neel-controls button {
+    width: 34px;
+    height: 40px;
+  }
+  .neel-caption {
+    flex: 1;
+    min-width: 0;
+  }
+  .neel-window {
+    max-height: 42px;
+    overflow: hidden;
+  }
+  /* A question is read before it is answered. */
+  .neel-window[data-ask] {
+    max-height: 84px;
+  }
+  .neel-caption p {
+    position: relative;
+    font-size: 15px;
+    line-height: 21px;
+    letter-spacing: -0.015em;
+    font-weight: 480;
+    transition: transform 0.3s var(--settle);
+  }
+  .neel-caption .neel-answers {
+    margin: 8px 0 3px;
+  }
+  .neel-answers button {
+    height: 40px;
+  }
+}
+@keyframes neel-bar {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neel-puff,
+  .neel-dock[data-open] {
+    animation: neel-fade 0.2s ease-out backwards;
+  }
+  .neel-cloud:not([data-open]) .neel-puff {
+    transform: none;
+  }
+  .neel-caption p {
+    transition: none;
+  }
+}
+@keyframes neel-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media print {
+  .neel {
+    display: none;
+  }
+}

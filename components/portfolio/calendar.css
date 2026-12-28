@@ -1,0 +1,583 @@
+/* The year as a range in the hero's landscape: a mountain a week against the
+   sky, and in the lake below, the seven days of the one being read. */
+.activity a {
+  font-size: 16px;
+  white-space: nowrap;
+  font-weight: 500;
+  min-height: 40px;
+  transition: scale 160ms var(--press);
+}
+.portfolio .activity a:hover {
+  color: inherit;
+}
+.activity a:active {
+  opacity: 0.6;
+}
+.activity {
+  --left: var(--left-wide);
+  --right: var(--right-wide);
+}
+.range-window {
+  margin-top: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 28px;
+  background: #0c1b32;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.range {
+  --head: 82px;
+  --plot: 250px;
+  position: relative;
+  height: calc(var(--head) + var(--plot));
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(#7aa9e4, #9fc6ef 34%, #cfe7fa 70%, #eef8fe);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.range:focus-visible {
+  outline-offset: -5px;
+  border-radius: 28px 28px 0 0;
+}
+.range[data-touched]:focus-visible {
+  outline: none;
+}
+
+/* Sky */
+.range-clouds,
+.range-clouds i {
+  position: absolute;
+  pointer-events: none;
+}
+.range-clouds {
+  inset: 34px 0 auto;
+  height: 250px;
+  translate: calc(var(--look, 0) * -22px) 0;
+  transition: translate 0.8s var(--settle);
+}
+.range-clouds i {
+  inset: 0 auto 0 0;
+  width: calc(100% + 937.5px);
+  background: url(/clouds.png) 0 0 / 937.5px 250px repeat-x;
+  image-rendering: pixelated;
+  opacity: 0.75;
+  animation: range-drift 90s linear infinite paused;
+}
+.range[data-live] .range-clouds i {
+  animation-play-state: running;
+}
+@keyframes range-drift {
+  to {
+    transform: translateX(-937.5px);
+  }
+}
+/* The window it rises through ends at the shore. */
+.range-sun {
+  --px: 1.8px;
+  position: absolute;
+  top: 92px;
+  bottom: 0;
+  left: 47%;
+  width: calc(44 * var(--px));
+  overflow: hidden;
+  translate: calc(var(--look, 0) * 16px) 0;
+  transition: translate 0.8s var(--settle);
+}
+.range .sun {
+  position: static;
+  display: block;
+  /* The hero's own sunrise is for the hero's sun. */
+  animation: none;
+  width: 100%;
+  height: auto;
+}
+.range-title {
+  position: absolute;
+  z-index: 1;
+  top: 22px;
+  left: 28px;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.range-total {
+  font:
+    590 clamp(44px, 6.4vw, 62px)/1 var(--display),
+    serif;
+  font-variation-settings:
+    "opsz" 144,
+    "SOFT" 56,
+    "WONK" 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.range-title span {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #18202e;
+}
+
+/* The data's own box: the same sides for every layer. */
+.range-plot {
+  position: absolute;
+  inset: 0 var(--right) 0 var(--left);
+  pointer-events: none;
+}
+.range > .range-plot {
+  top: var(--head);
+}
+.range-line {
+  position: absolute;
+  left: -100px;
+  right: -100px;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, #fff 0 4px, #0000 4px 9px);
+}
+.range-line b {
+  position: absolute;
+  /* Just inside the frame, past the line's own overhang. */
+  left: 112px;
+  bottom: 3px;
+  white-space: nowrap;
+  font: 400 11px/1.3 var(--mono);
+  letter-spacing: -0.02em;
+  color: #173560;
+}
+.range-land {
+  position: absolute;
+  inset: var(--head) 0 0;
+  pointer-events: none;
+}
+.range-rock {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.range-rock.narrow {
+  display: none;
+}
+/* Rock from far to near, lit and shaded; snow; outlines. No ancestor in
+   these selectors: the reflection is a copy that could not match one. */
+.rk0 {
+  fill: #7ba7de;
+}
+.rk1 {
+  fill: #4a79bb;
+}
+.rk2 {
+  fill: #5a89c8;
+}
+.rk3 {
+  fill: #35609e;
+}
+.rk4 {
+  fill: #31599a;
+}
+.rk5 {
+  fill: #1c417a;
+}
+.rk6 {
+  fill: #fff;
+}
+.rk7 {
+  fill: #b3d0f4;
+}
+.rk8 {
+  fill: #163769;
+}
+.rk9 {
+  fill: #2f5f9e;
+}
+.rk10 {
+  fill: #5a89c8;
+}
+/* The week being read catches the sunset. */
+[data-on] > :is(.rk0, .rk2, .rk4) {
+  fill: #ff7a52;
+}
+[data-on] > :is(.rk1, .rk3, .rk5) {
+  fill: #d34a2d;
+}
+[data-on] > .rk6 {
+  fill: #fff4e6;
+}
+[data-on] > .rk7 {
+  fill: #ffc4ac;
+}
+[data-on] > :is(.rk8, .rk9, .rk10) {
+  fill: #86291a;
+}
+
+/* Flag, cat and its note */
+.range > .range-life {
+  z-index: 2;
+}
+/* The cat travels on its own layer, so the mountains are not repainted. */
+.range-life,
+.range-y {
+  will-change: transform;
+}
+.range-summit {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+/* The pennant flies over the past, leaving the summit's far side to the cat. */
+.range-flag svg {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 21px;
+  height: 28px;
+}
+.range-flag span {
+  position: absolute;
+  right: 26px;
+  bottom: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink);
+  transition: opacity 0.2s;
+}
+.range-flag b {
+  font-weight: 650;
+}
+.range-flag i {
+  font-style: normal;
+  color: #1d3054;
+}
+.range-x,
+.range-y {
+  position: absolute;
+  inset: 0;
+}
+.range-cat {
+  position: absolute;
+  left: -23px;
+  bottom: -3px;
+  width: 46px;
+  height: 30px;
+}
+.range .cat,
+.range-sit {
+  position: absolute;
+  overflow: visible;
+  filter: drop-shadow(0 0 1px #fff);
+}
+.range .cat {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+.range-sit {
+  left: 8px;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+}
+.range-cat[data-back="true"] :is(.cat, .range-sit) {
+  transform: scaleX(-1);
+}
+/* At rest it sits; on the move it runs. */
+.range-cat:not([data-stride]) .cat,
+.range-cat[data-stride] .range-sit {
+  display: none;
+}
+.range-chip {
+  position: absolute;
+  left: 0;
+  bottom: 34px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #fff;
+  background: var(--ink);
+  opacity: 0;
+  translate: 0 4px;
+  transition:
+    opacity 0.16s,
+    translate 0.3s var(--settle);
+}
+.range-chip b {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.activity[data-exploring="true"] .range-chip {
+  opacity: 1;
+  translate: 0 0;
+}
+.activity[data-crowded="true"] .range-chip {
+  opacity: 0;
+}
+
+/* The lake: the shore, the range upside down, months, then the week's days. */
+.range-lake {
+  position: relative;
+  color: #fff;
+  border-top: 4px solid #526689;
+  background: linear-gradient(#234f89, #142c52 40%, #0c1b32);
+}
+.range-mirror {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34px;
+  transform: scaleY(-1);
+  opacity: 0.5;
+  pointer-events: none;
+  /* Ripples cut the reflection into short strokes. */
+  -webkit-mask: repeating-linear-gradient(#000 0 3px, #0002 3px 5px);
+  mask: repeating-linear-gradient(#000 0 3px, #0002 3px 5px);
+}
+.range-months {
+  position: relative;
+  height: 24px;
+  margin-top: 32px;
+  pointer-events: none;
+}
+.range-months span {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+  font: 400 12px/1.5 var(--mono);
+  letter-spacing: -0.035em;
+  color: #aecfee;
+}
+.range-dock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 24px;
+  align-items: end;
+  padding: 14px 28px 20px;
+}
+.portfolio .range-read {
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.4;
+  padding-bottom: 2px;
+}
+.range-read strong {
+  font:
+    560 48px/1.05 var(--display),
+    serif;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.range-read span {
+  margin-top: 4px;
+  font-weight: 550;
+}
+.portfolio .range-read small {
+  margin-top: 1px;
+  font-size: 14px;
+  color: #aecfee;
+}
+.range-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* One waterline for the whole week. */
+  background: linear-gradient(#526689 0 0) top / 100% 2px no-repeat;
+}
+.range-week li {
+  min-height: 112px;
+}
+.range-week button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 6px;
+  border-radius: 0 0 12px 12px;
+  font: 400 11px/1.3 var(--mono);
+  letter-spacing: -0.035em;
+  color: #aecfee;
+  transition:
+    background 0.18s,
+    scale 0.16s var(--press);
+}
+/* Each day hangs from the waterline, a reflection you can read. */
+.range-week i {
+  width: 100%;
+  height: 66px;
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+  -webkit-mask: repeating-linear-gradient(#000 0 9px, #0006 9px 11px);
+  mask: repeating-linear-gradient(#000 0 9px, #0006 9px 11px);
+}
+.range-week u {
+  width: 16px;
+  height: 100%;
+  background: #83ade0;
+  transform-origin: top;
+  transition: transform 0.45s var(--settle);
+}
+.range-week b {
+  margin: 6px 0 1px;
+  font: 600 13px/1.3 var(--text);
+  letter-spacing: -0.01em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.range-week [data-best] u {
+  background: #fff;
+}
+.range-week button[data-on] {
+  background: #ffffff1c;
+}
+.range-week [data-on] u {
+  background: #ff7a52;
+}
+@media (hover: hover) and (pointer: fine) {
+  .range-week button:hover {
+    background: #ffffff1c;
+  }
+}
+.range-week button:active {
+  scale: 0.95;
+}
+.portfolio .range-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 20px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .activity a {
+    font-size: 14px;
+  }
+  .activity {
+    --left: var(--left-narrow);
+    --right: var(--right-narrow);
+  }
+  .range-window {
+    margin-top: 16px;
+    border-radius: 22px;
+  }
+  .range {
+    --head: 128px;
+    --plot: 160px;
+  }
+  .range:focus-visible {
+    border-radius: 22px 22px 0 0;
+  }
+  .range-rock.wide {
+    display: none;
+  }
+  .range-rock.narrow {
+    display: block;
+  }
+  .range-title {
+    top: 16px;
+    left: 18px;
+  }
+  .range-title span {
+    font-size: 14px;
+  }
+  .range-sun {
+    --px: 1.3px;
+    top: 134px;
+    left: 44%;
+  }
+  .range-line b {
+    font-size: 10px;
+  }
+  .range-cat {
+    left: -17px;
+    width: 34px;
+    height: 22px;
+    bottom: -2px;
+  }
+  .range-sit {
+    left: 6px;
+    width: 22px;
+    height: 22px;
+  }
+  .range-chip {
+    bottom: 26px;
+    font-size: 13px;
+  }
+  .range-flag span {
+    font-size: 11.5px;
+  }
+  .range-mirror {
+    height: 24px;
+  }
+  .range-months {
+    margin-top: 26px;
+  }
+  .range-months span {
+    font-size: 10px;
+  }
+  .range-months span:nth-child(even) {
+    display: none;
+  }
+  .range-dock {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 10px 12px 14px;
+  }
+  /* The figure beside its words, so the lake stays short. */
+  .portfolio .range-read {
+    display: grid;
+    /* A fixed column, so the words hold still while the figure changes. */
+    grid-template-columns: 100px minmax(0, 1fr);
+    column-gap: 14px;
+    align-content: center;
+    padding-inline: 6px;
+    font-size: 15px;
+  }
+  .range-read strong {
+    grid-row: 1 / 3;
+    align-self: center;
+    font-size: 36px;
+  }
+  .range-read span {
+    margin: 0;
+    align-self: end;
+  }
+  .range-week {
+    gap: 2px;
+  }
+  .range-week u {
+    width: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .range-clouds i {
+    animation: none;
+  }
+  .range-clouds,
+  .range-sun {
+    translate: none;
+  }
+}
+@media print {
+  .activity {
+    break-inside: avoid;
+  }
+  .range-window,
+  .range,
+  .range-lake {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

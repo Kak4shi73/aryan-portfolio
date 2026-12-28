@@ -1,0 +1,1004 @@
+/* An object on the page: a light aluminium case, a dark plate and a five-colour
+   keyset, all lit from the upper left. */
+/* Registered, so a keycap can fade between colourways. */
+@property --cap {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f1f0eb;
+}
+@property --glow-hue {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #f3f2ee;
+}
+@property --mark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1b222c;
+}
+.toolbox {
+  /* Leaning the case back already leaves air above it. */
+  margin-top: -4px;
+}
+.toolbox .case {
+  position: relative;
+  padding: 14px;
+  border-radius: 24px;
+  background:
+    linear-gradient(112deg, #ffffff99, #ffffff00 38%),
+    linear-gradient(180deg, #eef0f3, #dadee4);
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 0 -1px 0 #0000001a,
+    inset 1px 0 0 #ffffffb0,
+    0 0 0 1px #12182117,
+    /* the front of the case */ 0 3px 0 0 #c6ccd4,
+    0 9px 0 -0.5px #b4bbc5,
+    0 10px 0 0 #8f97a4,
+    /* what it casts */ 0 16px 16px -6px #12182140,
+    0 38px 46px -22px #12182159,
+    0 70px 90px -40px #12182140;
+  /* Leaned back from its front edge, which keeps its width. */
+  transform: perspective(2400px) rotateX(13deg);
+  transform-origin: 50% 100%;
+}
+
+/* Screen and dial */
+.toolbox .deck {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+.toolbox .screen {
+  --tone: #f3f2ee;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 13px 20px 14px;
+  border-radius: 12px;
+  --glow-hue: var(--hue, var(--tone));
+  background:
+    radial-gradient(
+      70% 75% at 68% 108%,
+      color-mix(in srgb, var(--glow-hue) 17%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(120% 140% at 0 0, #1c2430, #0b0f15 62%);
+  transition: --glow-hue 0.5s ease;
+  color: #fff;
+  box-shadow:
+    inset 0 2px 6px #000,
+    inset 0 0 0 1px #000,
+    0 1px 0 #fff;
+}
+/* A sheet of glass over it */
+.toolbox .screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    104deg,
+    #ffffff12 0 34%,
+    #ffffff06 34.2% 47%,
+    #ffffff00 47.2%
+  );
+  pointer-events: none;
+}
+.toolbox .screen[data-family="backend"] {
+  --tone: #8fa0ba;
+}
+.toolbox .screen[data-family="motion"] {
+  --tone: var(--accent);
+}
+.toolbox .screen[data-family="delivery"] {
+  --tone: #b9ccf2;
+}
+.toolbox .screen[data-family="agents"] {
+  --tone: #e3c99a;
+}
+.portfolio .screen p {
+  max-width: none;
+  color: inherit;
+  margin: 0;
+}
+.portfolio .screen .screen-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  /* The sound switch sits at the end of this line. */
+  padding-right: 30px;
+  font: 400 11px/1.4 var(--mono);
+  letter-spacing: 0.02em;
+  color: #8793a5;
+}
+.screen-family {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c3ccd9;
+}
+.screen-family::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2.5px;
+  background: var(--tone);
+}
+.screen-hint {
+  display: none;
+}
+/* The sound switch, set into the glass. Its target is larger than it looks. */
+.toolbox .mute {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  border-radius: 7px;
+  color: #6c7789;
+  box-shadow: inset 0 0 0 1px #ffffff1c;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    scale 0.14s var(--press);
+}
+.toolbox .mute::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.toolbox .mute[aria-pressed="true"] {
+  color: #d5dbe5;
+  background: #ffffff10;
+}
+.toolbox .mute:active {
+  scale: 0.94;
+}
+.toolbox .mute:focus-visible {
+  outline: 2.5px solid #7fb0ff;
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .toolbox .mute:hover {
+    background: #ffffff1f;
+  }
+}
+.mute svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mute .horn {
+  fill: currentColor;
+}
+.portfolio .screen .screen-name {
+  margin-top: 5px;
+  font:
+    520 29px/1.15 var(--display),
+    serif;
+  font-variation-settings:
+    "opsz" 72,
+    "SOFT" 40;
+  letter-spacing: -0.022em;
+}
+/* The pressed key's mark, in its own colour wherever that reads on dark glass.
+   The same colour lights the glass behind the scene. */
+.screen .glyph {
+  position: absolute;
+  z-index: 1;
+  top: 44px;
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  transition: opacity 0.25s ease;
+}
+.screen .glyph > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.screen .glyph .mark {
+  background-color: var(--hue, #eef1f6);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.screen .glyph .picture {
+  background: var(--icon) center / contain no-repeat;
+}
+/* Claude's mark is down on the stage, doing the thinking. */
+.toolbox[data-ready] .screen[data-tool="claude"] .glyph {
+  opacity: 0;
+}
+.screen[data-tool="typescript"] {
+  --hue: #4f97e0;
+}
+.screen[data-tool="javascript"] {
+  --hue: #f7df1e;
+}
+.screen[data-tool="html5"] {
+  --hue: #f16529;
+}
+.screen[data-tool="css"] {
+  --hue: #a878e0;
+}
+.screen[data-tool="react"] {
+  --hue: #61dafb;
+}
+.screen[data-tool="tailwindcss"] {
+  --hue: #38bdf8;
+}
+.screen[data-tool="nodedotjs"] {
+  --hue: #7cc36a;
+}
+.screen[data-tool="python"] {
+  --hue: #ffd43b;
+}
+.screen[data-tool="postgresql"] {
+  --hue: #7ea6e0;
+}
+.screen[data-tool="supabase"] {
+  --hue: #3fcf8e;
+}
+.screen[data-tool="clerk"] {
+  --hue: #9b86ff;
+}
+.screen[data-tool="dodopayments"] {
+  --hue: #c6fe1e;
+}
+.screen[data-tool="git"] {
+  --hue: #f05032;
+}
+.screen[data-tool="gsap"] {
+  --hue: #88ce02;
+}
+.screen[data-tool="motion"] {
+  --hue: #fff312;
+}
+.screen[data-tool="remotion"] {
+  --hue: #4a9dff;
+}
+.screen[data-tool="webgl"] {
+  --hue: #ff7a52;
+}
+.screen[data-tool="playwright"] {
+  --hue: #45ba63;
+}
+.screen[data-tool="vitest"] {
+  --hue: #00e06a;
+}
+.screen[data-tool="claude"] {
+  --hue: #d97757;
+}
+.screen[data-tool="claudecode"] {
+  --hue: #d97757;
+}
+.screen[data-tool="deepseek"] {
+  --hue: #6b85ff;
+}
+.screen[data-tool="codex"] {
+  --hue: #8b8cff;
+}
+.screen[data-tool="github"] {
+  --hue: #8957e5;
+}
+.screen[data-family-view] .glyph {
+  visibility: hidden;
+}
+.screen-lines {
+  display: grid;
+  margin-top: 4px;
+  font-size: 15.5px;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+.screen-lines > * {
+  grid-area: 1 / 1;
+}
+.portfolio .screen .explain {
+  color: #b9c3d2;
+}
+/* A tool's line stops short of its mark; a family's list has the whole width. */
+.screen-lines .room:not([data-wide]),
+.toolbox .screen:not([data-family-view]) .explain {
+  margin-right: 70px;
+}
+/* The room the scenes play in. Its height never changes, so neither does
+   anything under it. */
+.toolbox .screen-stage {
+  position: relative;
+  height: 212px;
+  margin-top: 11px;
+  border-top: 1px solid #ffffff14;
+  container: stage / inline-size;
+}
+.screen-lines .room {
+  visibility: hidden;
+  pointer-events: none;
+}
+.screen-lines .room::before {
+  content: attr(data-text);
+}
+.untyped {
+  visibility: hidden;
+}
+.caret {
+  display: inline-block;
+  width: 0.46em;
+  height: 1.02em;
+  margin-right: -0.46em;
+  translate: 2px 0.17em;
+  background: var(--accent);
+  border-radius: 1px;
+}
+.explain[data-typing] .caret {
+  opacity: 1;
+}
+/* Three blinks and it is gone: the stage has the movement after that. */
+.toolbox[data-ready] .explain:not([data-typing]) .caret {
+  opacity: 0;
+  animation: caret 1.1s steps(1) 3;
+}
+@keyframes caret {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.toolbox .dial {
+  flex: none;
+  align-self: center;
+  width: 92px;
+  height: 92px;
+  padding: 7px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #b9bfc9, #f6f7f9);
+  box-shadow:
+    inset 0 2px 4px #12182140,
+    0 1px 0 #fff;
+  touch-action: none;
+  cursor: grab;
+}
+.toolbox .dial:active {
+  cursor: grabbing;
+}
+.knob {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#d9dde3 0 4deg, #8d95a2 4deg 7.5deg);
+  box-shadow:
+    0 7px 9px -3px #12182166,
+    0 2px 3px #12182140;
+}
+.knob::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    #f4f5f7,
+    #c5cbd3,
+    #f8f9fa,
+    #bcc2cc,
+    #eef0f3,
+    #c9ced6,
+    #f4f5f7
+  );
+  box-shadow:
+    inset 0 1px 1px #fff,
+    0 0 0 0.5px #00000030;
+}
+.knob span {
+  position: absolute;
+  top: 13px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: inset 0 1px 2px #0005;
+}
+
+/* Plate and keys */
+.toolbox .plate {
+  --cols: 10;
+  --rows: 4;
+  --u: calc(100cqw / var(--cols));
+  /* A row is a little taller than a unit: room for the front of each cap. */
+  --row: 1.06;
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  border-radius: 13px;
+  background: linear-gradient(#2b323e, #414a59);
+  box-shadow:
+    0 0 0 5px #363e4b,
+    inset 0 4px 9px #000000b0,
+    0 0 0 6px #00000070,
+    0 6px 0 5px #ffffffd0;
+  margin: 5px;
+  container-type: inline-size;
+  aspect-ratio: var(--cols) / calc(var(--rows) * var(--row));
+}
+.toolbox .key {
+  --col: var(--x);
+  --span: var(--w);
+  position: absolute;
+  left: calc(var(--x) * 100% / var(--cols));
+  top: calc(var(--y) * 100% / var(--rows));
+  width: calc(var(--w) * 100% / var(--cols));
+  height: calc(100% / var(--rows));
+  border-radius: calc(var(--u) * 0.16);
+  outline-offset: -1px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.toolbox .key:focus-visible {
+  outline: 2.5px solid #7fb0ff;
+}
+/* The button alone takes the pointer: a sinking cap cannot slip from under it. */
+.toolbox .key > span {
+  pointer-events: none;
+}
+
+.key[data-family="interface"],
+.families [data-family="interface"] {
+  --cap: #f1f0eb;
+  --mark: #1b222c;
+  --lit: 0.65;
+  --shade: 0.14;
+  --glow: #fff4dc;
+}
+.key[data-family="backend"],
+.families [data-family="backend"] {
+  --cap: #343e4d;
+  --mark: #fff;
+  --lit: 0.1;
+  --shade: 0.3;
+  --glow: #7ea6ff;
+}
+.key[data-family="motion"],
+.families [data-family="motion"] {
+  --cap: #fa502a;
+  --mark: #fff;
+  --lit: 0.24;
+  --shade: 0.2;
+  --glow: #ff6a3d;
+}
+.key[data-family="delivery"],
+.families [data-family="delivery"] {
+  --cap: #bfd0ef;
+  --mark: #16213a;
+  --lit: 0.5;
+  --shade: 0.17;
+  --glow: #8fb4ff;
+}
+.key[data-family="agents"],
+.families [data-family="agents"] {
+  --cap: #e2d6c1;
+  --mark: #1b222c;
+  --lit: 0.5;
+  --shade: 0.15;
+  --glow: #ffd48a;
+}
+/* The socket cut into the plate, its near edge catching the light. */
+.key .well {
+  position: absolute;
+  inset: calc(var(--u) * 0.02) calc(var(--u) * 0.022) calc(var(--u) * 0.02);
+  border-radius: calc(var(--u) * 0.15);
+  background: linear-gradient(#030407, #0c1017 52%, #171d27);
+  box-shadow:
+    inset 0 calc(var(--u) * 0.06) calc(var(--u) * 0.07) #000,
+    0 1px 0 #ffffff38,
+    0 -1px 0 #00000080;
+}
+/* What the raised cap casts on the plate. It draws in as the cap goes down. */
+.key .shade {
+  position: absolute;
+  left: calc(var(--u) * 0.07);
+  right: calc(var(--u) * 0.07);
+  bottom: calc(var(--u) * 0.025);
+  height: calc(var(--u) * 0.3);
+  border-radius: calc(var(--u) * 0.1);
+  transform-origin: center bottom;
+  box-shadow:
+    0 calc(var(--u) * 0.055) calc(var(--u) * 0.09) #000c,
+    0 calc(var(--u) * 0.025) calc(var(--u) * 0.035) #000b;
+}
+/* A halo round the socket only: inside, the well stays dark, so that the room
+   left above a lowered cap reads as depth. */
+.key .glow {
+  position: absolute;
+  inset: calc(var(--u) * 0.06);
+  border-radius: calc(var(--u) * 0.14);
+  box-shadow: 0 0 calc(var(--u) * 0.15) calc(var(--u) * 0.075)
+    color-mix(in srgb, var(--glow), #0000 30%);
+  opacity: 0;
+}
+.key[data-moving] :is(.shade, .glow, .dim) {
+  will-change: transform, opacity;
+}
+/* The window the cap moves in. Its lower edge is the mouth of the socket, so
+   a cap going down loses the foot of its walls and they read as shorter. */
+.key .slot {
+  --lip: calc(var(--u) * 0.045);
+  position: absolute;
+  top: calc(var(--u) * -0.2);
+  right: calc(var(--u) * 0.04);
+  bottom: var(--lip);
+  left: calc(var(--u) * 0.04);
+  overflow: hidden;
+  border-radius: 0 0 calc(var(--u) * 0.12) calc(var(--u) * 0.12);
+}
+/* The plate's near lip stays put while the front wall slips behind it. */
+.key .slot::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--u) * 0.04);
+  border-radius: inherit;
+  background: linear-gradient(#070a0f00, #0c1017 76%, #313a49);
+}
+/* The body of the cap: everything that is not the dished top is wall. Seen
+   from over the middle of the board, so each cap shows more of the side that
+   faces the middle. */
+.key .cap {
+  --wall: calc(var(--u) * 0.22);
+  --lean: calc(
+    (0.5 - (var(--col) + var(--span) / 2) / var(--cols)) * var(--u) * 0.075
+  );
+  --wl: calc(var(--u) * 0.085 - var(--lean));
+  --wr: calc(var(--u) * 0.085 + var(--lean));
+  --c: calc(var(--u) * 0.1);
+  position: absolute;
+  right: 0;
+  /* The air under a cap at rest. */
+  bottom: calc(var(--u) * 0.055);
+  left: 0;
+  top: calc(var(--u) * 0.24);
+  background: color-mix(in srgb, var(--cap), #000 13%);
+  clip-path: polygon(
+    calc(var(--wl) * 0.4) var(--c),
+    calc(var(--wl) * 0.4 + var(--c) * 0.3) calc(var(--c) * 0.3),
+    calc(var(--wl) * 0.4 + var(--c)) 0,
+    calc(100% - var(--wr) * 0.4 - var(--c)) 0,
+    calc(100% - var(--wr) * 0.4 - var(--c) * 0.3) calc(var(--c) * 0.3),
+    calc(100% - var(--wr) * 0.4) var(--c),
+    100% calc(100% - var(--c)),
+    calc(100% - var(--c) * 0.3) calc(100% - var(--c) * 0.3),
+    calc(100% - var(--c)) 100%,
+    var(--c) 100%,
+    calc(var(--c) * 0.3) calc(100% - var(--c) * 0.3),
+    0 calc(100% - var(--c))
+  );
+  will-change: transform;
+}
+/* The right wall, away from the light; then the front, darkest at its foot. */
+.key .cap::before,
+.key .cap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.key .cap::before {
+  background: color-mix(in srgb, var(--cap), #000 31%);
+  clip-path: polygon(
+    calc(100% - var(--wr) - var(--c)) 0,
+    100% 0,
+    100% 100%,
+    calc(100% - var(--wr)) calc(100% - var(--wall) - var(--c) * 0.4)
+  );
+}
+.key .cap::after {
+  top: auto;
+  height: calc(var(--wall) + var(--c));
+  background: linear-gradient(
+    color-mix(in srgb, var(--cap), #000 17%) 35%,
+    color-mix(in srgb, var(--cap), #000 40%)
+  );
+  clip-path: polygon(
+    var(--wl) 0,
+    calc(100% - var(--wr)) 0,
+    100% calc(100% - var(--c)),
+    100% 100%,
+    0 100%,
+    0 calc(100% - var(--c))
+  );
+}
+/* The dished top */
+.key .top {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: var(--wr);
+  bottom: var(--wall);
+  left: var(--wl);
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--u) * 0.12);
+  background: linear-gradient(
+    178deg,
+    color-mix(in srgb, var(--cap), #000 9%),
+    var(--cap) 52%,
+    color-mix(in srgb, var(--cap), #fff calc(var(--lit) * 55%))
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / var(--lit)),
+    inset 0 -1.5px 0 rgb(255 255 255 / var(--lit)),
+    0 1.5px 2px rgb(0 0 0 / var(--shade));
+}
+/* The top falls into the shadow of the socket as it goes down. */
+.key .dim {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(#0006, #0002 42%, #0000000a);
+  opacity: 0;
+}
+.key .mark,
+.key .picture {
+  height: calc(var(--u) * 0.37);
+  aspect-ratio: 1;
+}
+.key .mark {
+  background: var(--mark);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.key .picture {
+  background: var(--icon) center / contain no-repeat;
+}
+/* Brand colours, adjusted only where a cap would swallow them. */
+.key[data-tool="typescript"] .mark {
+  background-color: #3178c6;
+}
+.key[data-tool="html5"] .mark {
+  background-color: #e34f26;
+}
+.key[data-tool="css"] .mark {
+  background-color: #663399;
+}
+.key[data-tool="react"] .mark {
+  background-color: #087ea4;
+}
+.key[data-tool="tailwindcss"] .mark {
+  background-color: #0391b2;
+}
+.key[data-tool="nodedotjs"] .mark {
+  background-color: #7cc36a;
+}
+.key[data-tool="python"] .mark {
+  background-color: #ffd43b;
+}
+.key[data-tool="postgresql"] .mark {
+  background-color: #a9c0ff;
+}
+.key[data-tool="supabase"] .mark {
+  background-color: #3fcf8e;
+}
+.key[data-tool="dodopayments"] .mark {
+  background-color: #c6fe1e;
+}
+.key[data-tool="claude"] .mark,
+.key[data-tool="claudecode"] .mark {
+  background-color: #b4532f;
+}
+.key[data-tool="deepseek"] .mark {
+  background-color: #3457d5;
+}
+.key[data-tool="git"] .mark {
+  background-color: #d63c1c;
+}
+.key[data-tool="vitest"] .mark {
+  background-color: #3f7d0c;
+}
+/* Wordmarks are short: let them run wider. */
+.key[data-tool="gsap"] .mark,
+.key[data-tool="webgl"] .mark {
+  height: calc(var(--u) * 0.56);
+}
+.key[data-tool="motion"] .mark {
+  height: calc(var(--u) * 0.46);
+}
+.key .legend {
+  display: none;
+  position: absolute;
+  top: calc(var(--u) * 0.045);
+  left: calc(var(--u) * 0.075);
+  font: 400 max(8px, calc(var(--u) * 0.115)) / 1 var(--mono);
+  color: var(--mark);
+  opacity: 0.55;
+}
+/* The bumps under the forefingers */
+.key:is([data-code="KeyF"], [data-code="KeyJ"]) .top::after {
+  content: "";
+  position: absolute;
+  bottom: calc(var(--u) * 0.045);
+  width: calc(var(--u) * 0.2);
+  height: max(2px, calc(var(--u) * 0.028));
+  border-radius: 2px;
+  background: var(--mark);
+  opacity: 0.45;
+}
+
+/* A family picked out: every other cap goes to the same unlit graphite.
+   Hovering another family looks past a pinned one. */
+.key .cap,
+.key .mark {
+  transition:
+    --cap 0.25s ease,
+    --mark 0.25s ease,
+    background-color 0.25s ease,
+    filter 0.25s ease;
+}
+.toolbox:is([data-lit="interface"]:not([data-peek]), [data-peek="interface"])
+  .key:not([data-family="interface"]),
+.toolbox:is([data-lit="backend"]:not([data-peek]), [data-peek="backend"])
+  .key:not([data-family="backend"]),
+.toolbox:is([data-lit="motion"]:not([data-peek]), [data-peek="motion"])
+  .key:not([data-family="motion"]),
+.toolbox:is([data-lit="delivery"]:not([data-peek]), [data-peek="delivery"])
+  .key:not([data-family="delivery"]),
+.toolbox:is([data-lit="agents"]:not([data-peek]), [data-peek="agents"])
+  .key:not([data-family="agents"]) {
+  --cap: #262e3a;
+  --mark: #586375;
+  --lit: 0.06;
+  --shade: 0.3;
+}
+.toolbox:is([data-lit="interface"]:not([data-peek]), [data-peek="interface"])
+  .key:not([data-family="interface"])
+  .mark,
+.toolbox:is([data-lit="backend"]:not([data-peek]), [data-peek="backend"])
+  .key:not([data-family="backend"])
+  .mark,
+.toolbox:is([data-lit="motion"]:not([data-peek]), [data-peek="motion"])
+  .key:not([data-family="motion"])
+  .mark,
+.toolbox:is([data-lit="delivery"]:not([data-peek]), [data-peek="delivery"])
+  .key:not([data-family="delivery"])
+  .mark,
+.toolbox:is([data-lit="agents"]:not([data-peek]), [data-peek="agents"])
+  .key:not([data-family="agents"])
+  .mark {
+  background-color: #586375;
+}
+.toolbox:is([data-lit="interface"]:not([data-peek]), [data-peek="interface"])
+  .key:not([data-family="interface"])
+  .picture,
+.toolbox:is([data-lit="backend"]:not([data-peek]), [data-peek="backend"])
+  .key:not([data-family="backend"])
+  .picture,
+.toolbox:is([data-lit="motion"]:not([data-peek]), [data-peek="motion"])
+  .key:not([data-family="motion"])
+  .picture,
+.toolbox:is([data-lit="delivery"]:not([data-peek]), [data-peek="delivery"])
+  .key:not([data-family="delivery"])
+  .picture,
+.toolbox:is([data-lit="agents"]:not([data-peek]), [data-peek="agents"])
+  .key:not([data-family="agents"])
+  .picture {
+  filter: grayscale(1) brightness(0.55) opacity(0.45);
+}
+
+/* The colour key */
+.toolbox .families {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 6px;
+  margin-top: 30px;
+}
+.families button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 13px 0 10px;
+  border-radius: 20px;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  transition:
+    background-color 0.2s ease,
+    scale 0.14s var(--press);
+}
+.families button:active {
+  scale: 0.97;
+}
+.families button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .families button:not([aria-pressed="true"]):hover {
+    background: #eef0f4;
+  }
+}
+/* A keycap in miniature: base, then the raised top. */
+.families .swatch {
+  position: relative;
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  background: linear-gradient(#0002, #0002), var(--cap);
+  box-shadow:
+    0 0 0 1px #12182130,
+    0 2px 3px #12182140;
+}
+.families .swatch::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px 3px 4.5px;
+  border-radius: 3px;
+  background: var(--cap);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / var(--lit));
+}
+.toolbox .roster {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 601px) {
+  .screen-hint {
+    display: inline;
+  }
+  .key .legend {
+    display: block;
+  }
+}
+@media (max-width: 600px) {
+  .toolbox {
+    margin: -4px -6px 0;
+  }
+  .toolbox .case {
+    padding: 7px;
+    border-radius: 18px;
+    transform: perspective(2600px) rotateX(9deg);
+  }
+  .toolbox .deck {
+    margin-bottom: 9px;
+  }
+  .toolbox .screen {
+    padding: 11px 14px 12px;
+    border-radius: 12px;
+  }
+  .toolbox .screen-stage {
+    height: 196px;
+    margin-top: 9px;
+  }
+  .portfolio .screen .screen-name {
+    font-size: 24px;
+  }
+  /* The mark has the corner on a phone: the switch stands beside it. */
+  .toolbox .mute {
+    top: 7px;
+    right: 62px;
+  }
+  .portfolio .screen .screen-top {
+    padding-right: 0;
+  }
+  .screen-lines {
+    font-size: 14px;
+  }
+  .screen-lines .room:not([data-wide]),
+  .toolbox .screen:not([data-family-view]) .explain {
+    margin-right: 0;
+  }
+  /* Lists run long on a phone: set them smaller, so the screen stays short. */
+  .screen-lines .room[data-wide],
+  .toolbox .screen[data-family-view] .explain {
+    font-size: 12.5px;
+  }
+  .screen .glyph {
+    top: 12px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+  }
+  .toolbox .dial {
+    display: none;
+  }
+  .toolbox .plate {
+    --cols: 6;
+    --rows: 7;
+    margin: 3px;
+    border-radius: 11px;
+    box-shadow:
+      0 0 0 3px #363e4b,
+      inset 0 3px 8px #000000b0,
+      0 0 0 4px #00000070,
+      0 4px 0 3px #ffffffd0;
+  }
+  .toolbox .key {
+    --col: var(--nx);
+    --span: var(--nw);
+    left: calc(var(--nx) * 100% / var(--cols));
+    top: calc(var(--ny) * 100% / var(--rows));
+    width: calc(var(--nw) * 100% / var(--cols));
+  }
+  .key .mark,
+  .key .picture {
+    height: calc(var(--u) * 0.41);
+  }
+  .toolbox .families {
+    margin-top: 26px;
+    gap: 2px;
+  }
+  .families button {
+    font-size: 13.5px;
+    gap: 7px;
+    padding: 0 10px 0 8px;
+  }
+}
+/* The case bleeds past the column on a phone; the words do not. */
+@media (max-width: 600px) and (scripting: none) {
+  .toolbox .roster {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 360px) {
+  .families button {
+    font-size: 13px;
+    gap: 5px;
+    padding: 0 7px 0 5px;
+  }
+  .families .swatch {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toolbox .screen,
+  .screen .glyph,
+  .toolbox .mute,
+  .toolbox .key :is(.cap, .mark, .picture) {
+    transition: none;
+  }
+  .toolbox[data-ready] .explain:not([data-typing]) .caret {
+    animation: none;
+  }
+}
+/* Without scripts it is a still object, so say what is on it. */
+@media (scripting: none) {
+  .toolbox .key {
+    cursor: default;
+  }
+  .toolbox :is(.deck, .families) {
+    display: none;
+  }
+  .toolbox .roster {
+    display: grid;
+    gap: 10px;
+    margin-top: 40px;
+    font-size: 15px;
+  }
+  .roster dt {
+    font-weight: 600;
+  }
+  .roster dd {
+    margin: 0;
+    color: var(--muted);
+  }
+}
+.portfolio .tools-hint {
+  margin: 10px 0 18px;
+  font-size: clamp(16px, 0.9em, 18px);
+}

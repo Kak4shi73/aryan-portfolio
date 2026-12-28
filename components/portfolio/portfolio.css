@@ -1,0 +1,153 @@
+.portfolio {
+  --muted: #546071;
+  --line: #e1e6ed;
+  --blue: #265e9f;
+  --mono: "IBM Plex Mono", monospace;
+  font-size: clamp(17px, 1.9vw, 20px);
+  line-height: 1.56;
+  letter-spacing: -0.024em;
+}
+.portfolio p {
+  max-width: 64ch;
+  text-wrap: pretty;
+  color: #414b59;
+}
+.portfolio a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  font-weight: 550;
+}
+.portfolio a {
+  transition: color 160ms ease-out;
+}
+.portfolio a:focus-visible {
+  color: var(--blue);
+}
+@media (hover: hover) and (pointer: fine) {
+  .portfolio a:hover {
+    color: var(--blue);
+  }
+}
+.block {
+  margin-top: clamp(68px, 8vw, 100px);
+}
+.portfolio h2 {
+  font:
+    530 clamp(31px, 4vw, 43px)/1.1 var(--display),
+    serif;
+  letter-spacing: -0.032em;
+  font-variation-settings:
+    "opsz" 83,
+    "SOFT" 35;
+  margin: 0;
+  text-wrap: balance;
+}
+.row {
+  display: flex;
+  align-items: center;
+}
+.row {
+  justify-content: space-between;
+  gap: 12px;
+}
+.portfolio small,
+.portfolio .micro {
+  color: var(--muted);
+}
+.portfolio small {
+  display: block;
+  font-size: 0.84em;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  font-weight: 420;
+}
+.portfolio .micro {
+  font: 400 13px/1.5 var(--mono);
+  letter-spacing: -0.035em;
+}
+.education ol {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0;
+}
+.education li {
+  display: grid;
+  grid-template-columns: clamp(72px, 14vw, 146px) auto;
+  padding: 16px 0;
+  position: relative;
+  /* The trail runs up the gap between the years and the degrees. */
+  --trail-x: calc(clamp(72px, 14vw, 146px) - 22px);
+  --trail-y: calc(16px + 0.78em);
+}
+.education li + li {
+  margin-top: 1px;
+}
+.education li + li::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  border-top: 1px solid var(--line);
+  transform: scaleX(var(--drawn, 1));
+  transform-origin: left;
+}
+.education li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--trail-x) - 1px);
+  top: var(--trail-y);
+  width: 2px;
+  height: calc(100% + 1px);
+  opacity: 0.55;
+  background: repeating-linear-gradient(#526689 0 4px, #0000 4px 9px);
+  clip-path: inset(calc((1 - var(--climbed, 1)) * 100%) 0 0);
+}
+.waypoint,
+.climber {
+  position: absolute;
+  left: var(--trail-x);
+  top: var(--trail-y);
+  border-radius: 50%;
+}
+.waypoint {
+  z-index: 1;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border: 1.5px solid #546071;
+  background: white;
+}
+.climber {
+  z-index: 2;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  background: var(--accent);
+}
+.education li .micro {
+  margin-top: 6px;
+}
+.education strong {
+  font-weight: 580;
+}
+.education small {
+  margin-top: 3px;
+}
+@media (max-width: 600px) {
+  .education li {
+    grid-template-columns: 58px auto;
+    --trail-x: 43px;
+  }
+}
+@media (max-width: 600px) {
+  .portfolio h2 {
+    font-size: clamp(27px, 7.45vw, 33px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio * {
+    transition: none !important;
+  }
+}

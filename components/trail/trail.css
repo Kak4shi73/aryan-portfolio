@@ -1,0 +1,443 @@
+/* The first screen: one window of alpine sky. The game runs along its floor,
+   the glass nav sits in its two top corners, the name stands in the open sky
+   and the rest of the introduction rests on glass over the peaks. */
+.hero {
+  container-type: inline-size;
+  position: relative;
+  width: min(1440px, 100% - 24px);
+  margin-inline: auto;
+  overflow: clip;
+  border-radius: 34px;
+  /* How far the nav and the score stand in from the window's sides. */
+  --edge: 18px;
+}
+.hero > * {
+  /* One pixel of the art: large on a tall screen, where the landscape can spare
+     its far sides. */
+  --px: max(100cqw / 480, min(0.36svh, 3px), 1.45px);
+}
+
+/* Nav */
+.hero > nav,
+.controls:not([hidden]),
+.controls button,
+.logo {
+  display: flex;
+  align-items: center;
+}
+.hero > nav {
+  position: absolute;
+  z-index: 2;
+  top: var(--edge);
+  left: var(--edge);
+  right: var(--edge);
+  justify-content: space-between;
+  pointer-events: none;
+}
+.hero > nav > * {
+  pointer-events: auto;
+}
+.logo {
+  height: 52px;
+  padding: 0 14px 0 11px;
+}
+.controls:not([hidden]) {
+  height: 52px;
+  padding: 0 6px;
+  gap: 2px;
+}
+.controls button {
+  height: 40px;
+  min-width: 40px;
+  justify-content: center;
+  border-radius: 30px;
+  transition:
+    background 0.18s,
+    scale 0.16s var(--press);
+}
+.controls button:not(.play) svg {
+  width: 21px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-width: 1.65;
+}
+.controls button:focus-visible {
+  background: #ffffffd9;
+  outline-offset: 1px;
+  outline-color: var(--ink);
+}
+.controls .play {
+  margin-left: 8px;
+  gap: 9px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-size: 15px;
+  padding: 0 18px;
+  color: white;
+  background: var(--ink);
+  min-width: 104px;
+}
+.controls .play:focus-visible {
+  background: #2e405b;
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .controls button:hover {
+    background: #ffffffbf;
+  }
+  .controls .play:hover {
+    background: #2e405b;
+  }
+}
+.controls button:active {
+  background: #ffffffe6;
+}
+.controls .play:active {
+  background: #3b5072;
+}
+.controls .switch path {
+  fill: currentColor;
+}
+.controls .waves,
+.controls .cross {
+  stroke-dasharray: 1.02 2;
+  transition:
+    stroke-dashoffset 0.3s var(--settle),
+    opacity 0.12s;
+}
+[data-sound="off"] .waves,
+[data-sound="on"] .cross {
+  opacity: 0;
+  stroke-dashoffset: 1.06;
+}
+
+/* The scene fills the window. It must not make a stacking context, or the
+   score could not rise above the glass on a narrow screen. */
+.stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  cursor: pointer;
+  background:
+    linear-gradient(
+      to top,
+      #f4faff calc(30 * var(--px)),
+      #dcefff calc(76 * var(--px)),
+      #abd0f4 calc(76 * var(--px) + 180px),
+      transparent
+    ),
+    #7aabe6;
+}
+.stage:disabled {
+  cursor: default;
+}
+.stage:focus-visible {
+  outline: none;
+}
+/* The ring is drawn inside the window, above the ground and every layer. */
+.hero:has(.stage:focus-visible)::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border: 3px solid var(--ink);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 3px white;
+  pointer-events: none;
+}
+.sky,
+.land,
+.land span,
+.player,
+.high,
+.birds,
+.cat,
+.cap {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+/* The clouds part around the name, so nothing crosses its letters. */
+.sky {
+  inset: 0;
+  --clear: 660px 280px;
+  -webkit-mask: radial-gradient(var(--clear) at 50% 232px, #0000 42%, #000);
+  mask: radial-gradient(var(--clear) at 50% 232px, #0000 42%, #000);
+}
+/* The evening behind the peaks. It comes up as the page is scrolled away. */
+.afterglow {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(200 * var(--px));
+  background: linear-gradient(
+    to top,
+    #ffb48c calc(76 * var(--px)),
+    #ffc9a3cc calc(112 * var(--px)),
+    #ffd9c000
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+.high {
+  left: 0;
+  bottom: calc(112 * var(--px));
+  width: calc(100% + 480 * var(--px));
+  height: calc(128 * var(--px));
+  background: url(/clouds.png) 0 0 / calc(480 * var(--px)) 100% repeat-x;
+  image-rendering: pixelated;
+  opacity: 0.8;
+  transform: translateX(calc(var(--drift, -210) * var(--px)));
+}
+.birds {
+  width: calc(46 * var(--px));
+  left: 82%;
+  top: 184px;
+  transform: translateX(calc(var(--flock, 0) * var(--px)));
+}
+.birds path {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.stage[data-stride="in"] .birds path:nth-child(odd),
+.stage[data-stride="out"] .birds path:nth-child(even) {
+  transform: scaleY(-1);
+}
+.land {
+  height: calc(128 * var(--px));
+  width: calc(480 * var(--px));
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  /* The earth under the trail, which also stands in for the pictures. */
+  background: linear-gradient(transparent calc(114 * var(--px)), #0c1b32 0);
+  image-rendering: pixelated;
+}
+.land span {
+  height: 100%;
+  top: 0;
+  left: 0;
+  width: 200%;
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+}
+.clouds:not(.high) {
+  background-image: url(/clouds.png);
+  transform: translateX(calc(var(--wind, 0) * var(--px)));
+}
+.land .mountains {
+  background-image: url(/mountains.png);
+}
+.ground {
+  background-image: url(/trail.png);
+  transform: translateX(calc(var(--scroll, 0) * var(--px)));
+}
+.player {
+  bottom: calc(14 * var(--px));
+  left: 24%;
+}
+.cat,
+.cap {
+  bottom: 0;
+}
+.cat {
+  width: calc(29 * var(--px));
+  left: calc(-15 * var(--px));
+  transform: translateY(calc(-1 * var(--px) * var(--lift, 0)));
+}
+.cap {
+  width: calc(16 * var(--px));
+  left: calc(-8 * var(--px));
+  transform: translateX(calc(var(--obstacle, 180) * var(--px)));
+}
+[data-stand] {
+  display: none;
+}
+[data-stride="in"] [data-feet] {
+  transform: translateX(7px) scaleX(0.52);
+}
+[data-stride="in"] [data-tail] {
+  transform: translate(-1px, 3px);
+}
+[data-stride="in"] [data-scarf] {
+  transform: translateY(1px);
+}
+[data-stride="air"] [data-scarf] {
+  transform: translateY(-1px);
+}
+.cap + .cap {
+  transform: translateX(
+    calc((var(--obstacle, 180) + var(--spacing, 274)) * var(--px))
+  );
+}
+
+/* Score, hint and result are one dark island that hangs under the controls. */
+.status {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--edge) + 62px);
+  right: var(--edge);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hint,
+.score,
+.result {
+  display: block;
+  font:
+    12.5px/18px "IBM Plex Mono",
+    monospace;
+  letter-spacing: -0.035em;
+  color: white;
+  background: #121821e6;
+  padding: 7px 13px;
+  border-radius: 20px;
+}
+/* The score leads; the hint hangs below it. */
+.hint {
+  order: 1;
+}
+.digit {
+  display: inline-block;
+}
+.again {
+  display: inline-block;
+  color: var(--accent);
+}
+
+/* A narrow window has no free sky beside the name. */
+@container (max-width: 899px) {
+  .birds {
+    display: none;
+  }
+}
+@container (max-width: 599px) {
+  .hero > * {
+    --edge: 10px;
+    /* A phone sees less of the trail: keep enough of it ahead of the cat. */
+    --px: max(100cqw / 480, min(0.23svh, 1.9px), 1.45px);
+  }
+  .logo {
+    height: 48px;
+    padding: 0 10px 0 9px;
+  }
+  .logo svg {
+    width: 46px;
+    height: 37px;
+  }
+  .controls:not([hidden]) {
+    height: 48px;
+    padding: 0 4px;
+    gap: 0;
+  }
+  .controls .play {
+    margin-left: 4px;
+    min-width: 86px;
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .sky {
+    --clear: 400px 340px;
+  }
+  .land {
+    left: 47%;
+  }
+  .status {
+    top: calc(var(--edge) + 52px);
+  }
+  .hint,
+  .score,
+  .result {
+    font-size: 11px;
+    line-height: 16px;
+    padding: 4px 10px;
+  }
+  /* One line at a time, so it never reaches the name. */
+  .status:has(.hint, .result) .score {
+    display: none;
+  }
+}
+/* The narrowest phones: four controls and the signature, with air between. */
+@container (max-width: 340px) {
+  .hero > * {
+    --edge: 8px;
+  }
+  .logo {
+    padding: 0 5px 0 4px;
+  }
+  .logo svg {
+    width: 40px;
+    height: 32px;
+  }
+  .controls .play {
+    margin-left: 2px;
+    min-width: 82px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 600px) {
+  .hero {
+    width: calc(100% - 16px);
+    border-radius: 28px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo {
+    transition: scale 0.16s var(--press);
+  }
+  .logo:active,
+  .controls button:active {
+    scale: 0.96;
+    transition-duration: 0.1s;
+  }
+  .controls:not([hidden]),
+  .controls .leave,
+  .score {
+    animation: appear 0.35s ease-out backwards;
+  }
+  .hint,
+  .result {
+    animation: settle 0.5s var(--settle) backwards;
+  }
+  .digit[data-new] {
+    --hop: -8px;
+    animation: hop 0.28s;
+  }
+  .again {
+    --hop: -7px;
+    animation:
+      appear 0.1s 0.24s backwards,
+      hop 0.28s 0.24s backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .controls * {
+    transition: none;
+  }
+}
+@media print {
+  .hero,
+  .stage,
+  .land,
+  .land span,
+  .high,
+  .controls .play {
+    print-color-adjust: exact;
+  }
+  /* On paper it is always morning. */
+  .afterglow {
+    display: none;
+  }
+  .hero .sun path {
+    transform: none !important;
+  }
+}
